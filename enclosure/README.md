@@ -25,4 +25,4 @@ The Duke and Controller S parts are not interchangeable: the openings, shell con
 
 Open a file on GitHub and use **Download raw file**. STLs are binary; a browser "Save page as" on the preview will not give you a printable file.
 
-The design source (OpenSCAD) is not in this repository. In the design files these are `xbc-tx-pack-<part>.stl` (Duke) and `xbc-tx-pack-s-<part>.stl` (Controller S).
+The design source (OpenSCAD) is not in this repository. In the design files these are `xbc-tx-pack-duke-<part>.stl` (Duke) and `xbc-tx-pack-s-<part>.stl` (Controller S).

@@ -67,7 +67,7 @@ You must supply your own USB charger and USB-C cable for charging. The pack char
 
 - Phillips screwdriver for the controller shell
 - Wire cutters
-- Wire stripper (the controller's conductors are thin, 26 to 28 AWG)
+- Wire stripper that goes down to 28 AWG (the red and black power wires are heavier, about 24 to 26 AWG; the green and white data wires are thinner, about 28 AWG)
 - Small flat-blade (jeweler's) screwdriver for the screw terminal
 - Electrical tape for strain relief
 
@@ -91,7 +91,7 @@ The final installation guide and video are being produced and will be released b
 1. **Open the controller.** Remove the Phillips screws from the underside and separate the halves. Note how the cable's strain-relief grommet sits in the shell's cable notch.
 2. **Unclip the Memory Unit retainer.** It is the plastic piece with the two memory unit slots. It just unclips. The pack takes its place. Keep it in case you ever reverse the mod.
 3. **Cut the cable.** Cut the controller cable about 5 cm (2 in) outside the controller body. Lift the grommet out of the shell's cable notch; the short stub stays attached to the controller's mainboard. Put the long piece with the breakaway plug aside.
-4. **Prepare the stub.** Strip about 30 mm of the outer jacket and shielding. Five wires come out. Fold the braided shield and the bare drain wire back and tape them flush. Cut off the **yellow** wire (VSYNC, not needed). You are left with **red, green, white and black**. Strip 5 mm from each and fold the stranded ends double so they grip in the terminal.
+4. **Prepare the stub.** Strip about 30 mm of the outer jacket and shielding. Five wires come out. Fold the braided shield and the bare drain wire back and tape them flush. Cut off the **yellow** wire (VSYNC, not needed). You are left with **red, green, white and black**. Strip 5 mm from each and fold the stranded ends double so they grip in the terminal. This matters most for the thin green and white wires, which are below the terminal's 26 AWG minimum on their own.
 5. **Wire the screw terminal.** The 4-position terminal (J3) inside the pack is labeled. Land the wires in this order:
 
    | Terminal | Wire |
