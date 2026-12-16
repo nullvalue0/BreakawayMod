@@ -19,18 +19,19 @@ Product page and ordering: [RetroDisks on SmallRun](https://smallrun.net/shop/re
 5. [Installation: Controller S](#installation-controller-s)
 6. [The dongle](#the-dongle)
 7. [First power-up and pairing](#first-power-up-and-pairing)
-8. [Status LEDs](#status-leds)
-9. [Controller shortcuts](#controller-shortcuts)
-10. [The config page](#the-config-page)
-11. [Calibration, tuning and controller health](#calibration-tuning-and-controller-health)
-12. [Bluetooth mode](#bluetooth-mode)
-13. [Battery, charging and sleep](#battery-charging-and-sleep)
-14. [Firmware updates](#firmware-updates)
-15. [Enclosure files](#enclosure-files)
-16. [Troubleshooting](#troubleshooting)
-17. [Reversing the mod](#reversing-the-mod)
-18. [Specifications](#specifications)
-19. [Reporting a problem](#reporting-a-problem)
+8. [LED quick reference](#led-quick-reference)
+9. [Status LEDs](#status-leds)
+10. [Controller shortcuts](#controller-shortcuts)
+11. [The config page](#the-config-page)
+12. [Calibration, tuning and controller health](#calibration-tuning-and-controller-health)
+13. [Bluetooth mode](#bluetooth-mode)
+14. [Battery, charging and sleep](#battery-charging-and-sleep)
+15. [Firmware updates](#firmware-updates)
+16. [Enclosure files](#enclosure-files)
+17. [Troubleshooting](#troubleshooting)
+18. [Reversing the mod](#reversing-the-mod)
+19. [Specifications](#specifications)
+20. [Reporting a problem](#reporting-a-problem)
 
 ---
 
@@ -142,6 +143,38 @@ Bench check if a dongle ever stops enumerating: with the dongle seated and the c
 **Short press:** on the pack a short press of PAIR is the battery check (see [Status LEDs](#status-leds)); on the dongle it does nothing. Neither changes the pairing.
 
 **Several players:** each pack/dongle pair is an independent link. Pair each set on its own, then plug the dongles into whichever ports you like.
+
+## LED quick reference
+
+**Controller pack**
+
+| You see | It means |
+|---|---|
+| Solid blue | Connected and ready to play |
+| Fast blinking blue | Looking for its dongle |
+| Slow blinking blue (once a second) | Lost the dongle: console off or out of range |
+| Three blue blinks, pause | Pack cannot see the controller: check the wiring |
+| Two red blinks, pause | Battery low |
+| Five red blinks, then off | Battery empty: charge it |
+| Amber | Charging |
+| Green | Fully charged |
+| Off | Asleep: press PAIR to wake |
+
+Press PAIR briefly for a 2-second battery check: green = good, amber = getting low, red = charge soon.
+
+**Dongle** (green light)
+
+| You see | It means |
+|---|---|
+| Solid | Connected and ready to play |
+| Fast blinking | Looking for its pack |
+| Slow blinking (once a second) | Lost the pack: asleep, flat or out of range |
+| Three short blinks, pause | Pack cannot see the controller |
+| Two short blinks, pause | Pack battery low |
+| Two long blinks, pause | Console is not talking to the dongle: wait for the dashboard, then reseat it |
+| Off | No power: console is off |
+
+More detail is in [Status LEDs](#status-leds); fixes are in [Troubleshooting](#troubleshooting).
 
 ## Status LEDs
 
