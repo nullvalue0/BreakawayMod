@@ -130,7 +130,7 @@ Bench check if a dongle ever stops enumerating: with the dongle seated and the c
 ## First power-up and pairing
 
 1. Plug the dongle into the console and turn the console on.
-2. Press the pack's PAIR button once if its LED is dark. The pack sleeps when it has nothing to do, and PAIR wakes it.
+2. Press the pack's PAIR button once if its LED is off. The pack sleeps when it has nothing to do, and PAIR wakes it.
 3. Within a few seconds both LEDs should go **solid**: the pack and dongle are linked and the console sees a controller.
 
 **Pairing a new combination** (a replacement pack or dongle, or a fresh set): a pack and dongle that have never been paired find each other on their own. Power both up and they pair within about 30 seconds, retrying until they do. If you have several unpaired sets, power up **one set at a time** so they cannot cross-pair.
@@ -147,10 +147,6 @@ Bench check if a dongle ever stops enumerating: with the dongle seated and the c
 
 The pack's LED is an RGB light in the top of the dome. The dongle's is a single green light in its lid. On the pack, read the two things separately: **the blink pattern is the link, the color is the power.**
 
-<!-- CONFIRM: everything in this section needs firmware newer than the 0.2.91
-     images in firmware/ (RGB colors, battery peek, dongle two-long-blinks,
-     self-test). Publish the matching images before this goes public. -->
-
 **Blink patterns (both boards)**
 
 | Pattern | Meaning |
@@ -161,7 +157,7 @@ The pack's LED is an RGB light in the top of the dome. The dongle's is a single 
 | Three short blinks, pause | **No controller** on the pack's USB. Check the screw terminal. The pack shows it whenever it is awake; the dongle shows it while linked. |
 | Two short blinks every 2 seconds | Low battery. Shown on both boards, so you can see it on the front of the console. |
 | Two **long** blinks, pause (dongle only) | The dongle has power but the console is not talking to it. See [Troubleshooting](#dongle-shows-two-long-blinks). |
-| Five blinks, then dark (pack only) | Battery empty. The pack has shut down to protect the cell. Charge it. |
+| Five blinks, then off (pack only) | Battery empty. The pack has shut down to protect the cell. Charge it. |
 | Off | Asleep (pack) or unpowered (dongle). Press PAIR to wake the pack. |
 
 **Pack colors**
@@ -287,7 +283,7 @@ Firmware lives in this repository's [`firmware/`](firmware/) folder. Every relea
 
 To download one, open the file on GitHub and use **Download raw file**. Keep the original file name: each board checks the name and the image before it installs.
 
-The version is `major.minor.build`, for example `0.2.91`. The running version is on the Status card of the config page.
+The version is `major.minor.build`, for example `0.2.106`. The running version is on the Status card of the config page.
 
 **Updating the pack**
 
@@ -327,8 +323,8 @@ Start with the LEDs. Look at the pack and the dongle, find the pattern in [Statu
 | Fast blink | Any | [Fast blink that never goes solid](#fast-blink-that-never-goes-solid) |
 | One blink a second | Any | [One blink a second](#one-blink-a-second-link-lost) |
 | Any | Two long blinks | [Dongle shows two long blinks](#dongle-shows-two-long-blinks) |
-| Any | Dark | [Dongle LED is dark](#dongle-led-is-dark) |
-| Dark | Any | [Pack LED is dark](#pack-led-is-dark) |
+| Any | Off/Nothing | [Dongle LED is off](#dongle-led-is-off) |
+| Off/Nothing | Any | [Pack LED is off](#pack-led-is-off) |
 | Red double blink | Double blink | [Low battery](#low-battery) |
 | Wrong or missing color | | [Checking the pack's LED](#checking-the-packs-led) |
 
@@ -371,15 +367,15 @@ The dongle has power but the console has not talked to it.
 4. With the console off and the dongle seated, measure the plug's two data contacts to ground: each should read about 15 kΩ (see [The dongle](#the-dongle)). A much higher reading on either means that contact is not reaching the console.
 5. If the port works with a wired controller and the dongle still shows the code, open an issue.
 
-### Dongle LED is dark
+### Dongle LED is off
 
 The dongle has no power. Check that the console is on, reseat the dongle and try another port. The ports are powered whenever the console is on.
 
-### Pack LED is dark
+### Pack LED is off
 
 1. Press PAIR. The pack sleeps after 5 minutes without a link or 15 minutes without input.
 2. No light: plug in a charger. The LED should come on amber within a second or two.
-3. Amber on the charger but dark again as soon as it is unplugged: the cell was empty. Leave it charging for at least 30 minutes.
+3. Amber on the charger but off again as soon as it is unplugged: the cell was empty. Leave it charging for at least 30 minutes.
 4. No light even on the charger, but the controller works in a game: the LED itself has failed. See [Checking the pack's LED](#checking-the-packs-led).
 5. No light and no function on a known-good charger and cable: open an issue.
 
