@@ -93,16 +93,16 @@ The final installation guide and video are being produced and will be released b
 2. **Unclip the Memory Unit retainer.** It is the plastic piece with the two memory unit slots. It just unclips. The pack takes its place. Keep it in case you ever reverse the mod.
 3. **Cut the cable.** Cut the controller cable about 5 cm (2 in) outside the controller body. Lift the grommet out of the shell's cable notch; the short stub stays attached to the controller's mainboard. Put the long piece with the breakaway plug aside.
 4. **Prepare the stub.** Strip about 30 mm of the outer jacket and shielding. Five wires come out. Fold the braided shield and the bare drain wire back and tape them flush. Cut off the **yellow** wire (VSYNC, not needed). You are left with **red, green, white and black**. Strip 5 mm from each and fold the stranded ends double so they grip in the terminal. This matters most for the thin green and white wires, which are below the terminal's 26 AWG minimum on their own.
-5. **Wire the screw terminal.** The 4-position terminal (J3) inside the pack is labeled. Land the wires in this order:
+5. **Wire the screw terminal.** The 4-position terminal (J3) inside the pack is labeled **B G W R**. Looking at the terminal with the label reading left to right, land the wires in this order:
 
-   | Terminal | Wire |
+   | Label | Wire |
    |---|---|
-   | 1 | Red (5 V) |
-   | 2 | **White** |
-   | 3 | **Green** |
-   | 4 | Black (GND) |
+   | B | Black (GND) |
+   | G | **Green** |
+   | W | **White** |
+   | R | Red (5 V) |
 
-   Follow the order marked on the pack's silkscreen beside the terminal. Tighten each screw firmly and tug-test every wire.
+   Each wire goes in the opening next to its letter. Tighten each screw firmly and tug-test every wire.
 6. **Strain-relieve the stub.** Wrap a few turns of electrical tape around the stub where it turns up toward the pack, so that flexing never reaches the factory solder joints on the controller board.
 7. **Seat the pack.** The pack's flange goes where the memory unit insert was: it fits from inside the top shell, with the flange captured under the shell at the parting line, and the dome rising through the opening. The hood at the rear of the dome covers the shell's old cable notch. The cable stub enters the pack through the channel under that hood. Check that the stub is not pinched anywhere.
 8. **Close the controller.** Refit the top shell and screws.
@@ -365,7 +365,7 @@ Start with the LEDs. Look at the pack and the dongle, find the pattern in [Statu
 
 The pack is awake but does not see the controller on its USB. On a pre-modded controller this should never appear; contact us. On a kit:
 
-1. Open the controller and check the screw terminal against the legend printed beside it: **1 red, 2 white, 3 green, 4 black.**
+1. Open the controller and check the screw terminal against the legend printed beside it: **B G W R, left to right: black, green, white, red.**
 2. Tug-test every wire. The thin white and green wires must be folded double to grip.
 3. Check that no stray strand bridges two terminals and that the shield and yellow wire are taped back.
 4. The pack retries on its own every 6 to 7 seconds, so a good connection clears the code within about 10 seconds. There is no need to restart it.
