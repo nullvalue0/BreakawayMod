@@ -97,8 +97,8 @@ The final installation guide and video are being produced and will be released b
    | Terminal | Wire |
    |---|---|
    | 1 | Red (5 V) |
-   | 2 | **Green** |
-   | 3 | **White** |
+   | 2 | **White** |
+   | 3 | **Green** |
    | 4 | Black (GND) |
 
    Follow the order marked on the pack's silkscreen beside the terminal. Tighten each screw firmly and tug-test every wire.
@@ -135,34 +135,54 @@ Bench check if a dongle ever stops enumerating: with the dongle seated and the c
 
 **Pairing a new combination** (a replacement pack or dongle, or a fresh set): a pack and dongle that have never been paired find each other on their own. Power both up and they pair within about 30 seconds, retrying until they do. If you have several unpaired sets, power up **one set at a time** so they cannot cross-pair.
 
-**Re-pairing a board that is already paired to something:** a paired board never pairs on its own, so a neighbor's dongle cannot steal it. Short-press PAIR on **both** boards within 30 seconds of each other; both LEDs blink fast while searching and go solid when done.
+**Re-pairing a board that is already paired to something:** a paired board never pairs on its own, so a neighbor's dongle cannot steal it. Hold PAIR for 5 seconds on each board that was paired to something else; both LEDs blink fast while searching and go solid when done.
 
-**Forget a pairing:** hold PAIR for 5 seconds. The board drops its stored partner and starts searching for a new one.
+**Forget a pairing:** hold PAIR for 5 seconds. The board drops its stored partner, tells that partner to do the same if it is in reach, and starts searching for a new one.
+
+**Short press:** on the pack a short press of PAIR is the battery check (see [Status LEDs](#status-leds)); on the dongle it does nothing. Neither changes the pairing.
 
 **Several players:** each pack/dongle pair is an independent link. Pair each set on its own, then plug the dongles into whichever ports you like.
 
 ## Status LEDs
 
-Both boards show the same patterns. The pack's LED is an RGB light in the top of the dome; the dongle's is a single color.
+The pack's LED is an RGB light in the top of the dome. The dongle's is a single green light in its lid. On the pack, read the two things separately: **the blink pattern is the link, the color is the power.**
 
-<!-- CONFIRM: the rev-2 RGB color map below is the planned one from CLAUDE.md
-     §5.1 (blue = link, red = low battery, amber = charging, green = full).
-     As of 2026-10-12 the firmware still drives a single-color LED; the RGB
-     driver, CHRG/STDBY reading and charge wake are not written. Edit or
-     remove the color column if the map changes. -->
+<!-- CONFIRM: everything in this section needs firmware newer than the 0.2.91
+     images in firmware/ (RGB colors, battery peek, dongle two-long-blinks,
+     self-test). Publish the matching images before this goes public. -->
 
-| Pattern | Pack color | Meaning |
-|---|---|---|
-| Solid | Blue | Linked. The console sees the controller. |
-| Fast blink | Blue | Searching for a partner (pairing). |
-| One short blink every second | Blue | Link lost. The dongle is reporting a centered, idle controller to the console. |
-| Three blinks, pause | Blue | Linked, but **no controller** on the pack's USB. Check the screw terminal. Shown on both boards. |
-| Two blinks every 2 seconds | Red | Low battery. Shown on both boards, so you can see it on the front of the console. |
-| Breathing | Amber | Charging. |
-| Solid | Green | Charge complete. |
-| Off | | Asleep. Press PAIR to wake. |
+**Blink patterns (both boards)**
 
-On the pack, the no-controller pattern wins over every link state, because a miswired terminal would otherwise look exactly like a working link.
+| Pattern | Meaning |
+|---|---|
+| Solid | Linked. The console sees the controller. |
+| Fast blink (5 per second) | Searching for a partner (pairing). |
+| One short blink every second | Link lost. The dongle is reporting a centered, idle controller to the console. |
+| Three short blinks, pause | **No controller** on the pack's USB. Check the screw terminal. The pack shows it whenever it is awake; the dongle shows it while linked. |
+| Two short blinks every 2 seconds | Low battery. Shown on both boards, so you can see it on the front of the console. |
+| Two **long** blinks, pause (dongle only) | The dongle has power but the console is not talking to it. See [Troubleshooting](#dongle-shows-two-long-blinks). |
+| Five blinks, then dark (pack only) | Battery empty. The pack has shut down to protect the cell. Charge it. |
+| Off | Asleep (pack) or unpowered (dongle). Press PAIR to wake the pack. |
+
+**Pack colors**
+
+| Color | Meaning |
+|---|---|
+| Blue | Normal, running from the battery. |
+| Red | Low battery (the double blink), or the five blinks before shutdown. |
+| Amber | Charger attached, charging. |
+| Green | Charger attached, charge complete. |
+| Magenta, blinking | Controller self-test running. Solid green afterwards = pass, solid red = fail. |
+
+The pattern keeps running while the pack charges, in the charge color. A linked pack on the charger is solid amber; one with no dongle in reach blinks amber. The pack stays awake for as long as the charger is attached, so the charge color is always visible.
+
+<!-- CONFIRM: green on the charger. The TP4056 only reports "complete" below
+     ~100 mA; an awake pack may draw more than that and stay amber on a full
+     cell. Check on a good pack before promising green. -->
+
+**Battery check:** short-press PAIR on the pack at any time. The LED goes solid for 2 seconds in the battery's color, then returns to what it was doing: **green** above 50 %, **amber** 20 to 50 %, **red** below 20 %. On the charger it shows the charge color instead. The press changes nothing else.
+
+**Which pattern wins:** on the pack, no-controller beats every link pattern, because a miswired terminal would otherwise look exactly like a working link. On the dongle, the two long blinks beat everything, because nothing can work without the console.
 
 ## Controller shortcuts
 
@@ -176,6 +196,7 @@ Hold each combination for **3 seconds**. The controller confirms with rumble pul
 | Open the dongle's config page | LT + RT + Black + D-pad Right | 4 short (1 long = dongle not reachable) |
 | Switch to Bluetooth mode | LT + RT + White + D-pad Up | 2 long, then the pack restarts |
 | Switch back to the Xbox dongle | LT + RT + White + D-pad Down | 3 long, then the pack restarts |
+| Controller self-test | LT + RT + White + D-pad Left | LED blinks magenta |
 | Sleep | Back + Start | 1 long |
 
 The combos always read the physical buttons, so a button remap can never move them.
@@ -241,7 +262,7 @@ The pack can present the controller to a PC, Mac, Android or Linux device as a B
 
 **Pairing with a device:** in Bluetooth mode the pack is discoverable whenever no host is connected (fast-blinking LED). Add **Xbox Wireless Controller** in the device's Bluetooth settings. No PIN. The LED goes solid when connected.
 
-**PAIR button in Bluetooth mode:** short press drops the current host so a different one can connect; hold 5 seconds to forget every host.
+**PAIR button in Bluetooth mode:** short press is the battery check, as in Xbox mode; hold 5 seconds to forget every host. To switch to a different host, disconnect from the current host's Bluetooth settings (or use **Make discoverable** on the config page).
 
 **Identity and name:** the Connection card can switch the identity to Xbox One S (a fallback for a host that only rumbles with that one; it is a plain gamepad on Windows) and can replace the stock name with a custom one. Keep the stock name unless you need to tell two packs apart: some games (Call of Duty Mobile, for one) only accept controllers named Xbox Wireless Controller. **After changing the identity or name, remove the pack from the host's Bluetooth list and pair again.** Hosts cache what they learned the first time.
 
@@ -250,7 +271,7 @@ The pack can present the controller to a PC, Mac, Android or Linux device as a B
 - **Charging:** plug any USB-C phone charger into the pack. It charges at 1 A, so a flat Duke cell takes about 2.5 hours. The USB-C port is charge-only; firmware updates are wireless.
 - **Runtime (Duke, 2,000 mAh cell):** about 5.5 hours with rumble off and 4.8 hours with rumble on, measured with the controller connected and streaming the whole time. The rumble-on figure is the cost of listening for rumble commands; games that rumble constantly will drain it faster, roughly 3.5 hours.
 - **Runtime (Controller S, 1,500 mAh cell):** about 4 hours.
-- **Low battery** shows as the red double-blink on both boards. Below the cutoff the pack shuts the controller down, blinks five times and sleeps to protect the cell. Charge it.
+- **Low battery** shows as a double blink on both boards (red on the pack). Below the cutoff the pack shuts the controller down, blinks five times and sleeps to protect the cell. Charge it.
 - **Sleep:** there is no power switch. The pack sleeps on its own after 5 minutes without a link or 15 minutes without controller input (both adjustable on the Power card), or immediately on **Back + Start** held 3 seconds. Asleep, it draws microamps.
 - **Wake:** press PAIR. It also wakes briefly once a day on its own to log the cell voltage, then goes straight back to sleep.
 - **Battery log:** the pack records a sample every minute (voltage, temperature, link state) to its own flash. Download it as a CSV from the config page. It is the first thing to attach to a battery-related issue report.
@@ -297,17 +318,103 @@ These are the rev 2 parts, matched to the rev 2 pack board: M2 screw bosses, the
 
 ## Troubleshooting
 
-**Both LEDs triple-blink, nothing responds in a game.** The pack does not see the controller on its USB. Open the controller and check the screw terminal: 1 red, 2 green, 3 white, 4 black, every wire gripped. Green and white are the ones most often swapped.
+Start with the LEDs. Look at the pack and the dongle, find the pattern in [Status LEDs](#status-leds), then follow the matching procedure below.
 
-**Pack LED blinks fast and never goes solid.** It is searching for a dongle. Make sure the dongle is plugged in and the console is on. If the two have never been paired, wait 30 seconds. If they were paired to something else, short-press PAIR on both.
+| Pack LED | Dongle LED | Go to |
+|---|---|---|
+| Solid | Solid | [Linked but nothing responds](#both-leds-solid-but-nothing-responds) |
+| Three blinks | Three blinks, or anything | [Three blinks](#three-blinks-no-controller) |
+| Fast blink | Any | [Fast blink that never goes solid](#fast-blink-that-never-goes-solid) |
+| One blink a second | Any | [One blink a second](#one-blink-a-second-link-lost) |
+| Any | Two long blinks | [Dongle shows two long blinks](#dongle-shows-two-long-blinks) |
+| Any | Dark | [Dongle LED is dark](#dongle-led-is-dark) |
+| Dark | Any | [Pack LED is dark](#pack-led-is-dark) |
+| Red double blink | Double blink | [Low battery](#low-battery) |
+| Wrong or missing color | | [Checking the pack's LED](#checking-the-packs-led) |
 
-**Pack LED blinks once a second.** Link lost. Walk back into range, or check that the console is still on and the dongle still seated.
+### Three blinks: no controller
 
-**Pack LED is dark.** It is asleep. Press PAIR. If it stays dark, charge it.
+The pack is awake but does not see the controller on its USB. On a pre-modded controller this should never appear; contact us. On a kit:
 
-**Red double-blink.** Low battery. Charge it.
+1. Open the controller and check the screw terminal against the legend printed beside it: **1 red, 2 white, 3 green, 4 black.**
+2. Tug-test every wire. The thin white and green wires must be folded double to grip.
+3. Check that no stray strand bridges two terminals and that the shield and yellow wire are taped back.
+4. The pack retries on its own every 6 to 7 seconds, so a good connection clears the code within about 10 seconds. There is no need to restart it.
+5. Still three blinks with everything gripped? **Swap white and green** and wait 10 seconds.
+6. Still nothing: the controller itself may be at fault. Did it work on its cable before the cut?
 
-**The controller froze mid-game but both LEDs are solid.** The pack recovers from a USB hiccup on its own, power-cycling the controller if it has to, so this should not persist. If it does, note the time, download the battery log from the config page (a `usb_fault` column marks the minute) and open an issue.
+### Fast blink that never goes solid
+
+The board is searching for a partner.
+
+1. Make sure the dongle is plugged in and the console is on. Wait 30 seconds.
+2. Look at the dongle. If it is solid or blinking once a second, it is paired to a different pack. Hold its PAIR for 5 seconds to make it forget; it then fast-blinks and the two pair within a few seconds.
+3. If other unpaired Breakaway sets are powered nearby, turn them off so they cannot cross-pair.
+4. If the pack is in Bluetooth mode it fast-blinks until a Bluetooth host connects, and it ignores the dongle. Hold **LT + RT + White + D-pad Down** for 3 seconds to return to the dongle (three long buzzes).
+
+### One blink a second: link lost
+
+The board knows its partner and cannot hear it.
+
+1. Check that the console is on and the dongle is seated. Walk back into range.
+2. If only the dongle blinks, the pack is asleep or flat: press PAIR on the pack.
+3. If both blink within a meter of each other, hold PAIR for 5 seconds on either board. Both forget the pairing and re-pair on their own.
+4. Still stuck: unplug the dongle for a few seconds, and put the pack to sleep (Back + Start, 3 seconds) and wake it with PAIR.
+
+### Dongle shows two long blinks
+
+The dongle has power but the console has not talked to it.
+
+1. **Wait for the dashboard.** An Xbox only starts its controller ports once the dashboard or a game is running, about 10 seconds after power-on and half a minute or more on a console with a large hard drive. The dongle is deaf until then, exactly like a wired controller.
+2. Unplug the dongle and plug it back in, firmly.
+3. Try another controller port, and try a wired controller in the same port.
+4. With the console off and the dongle seated, measure the plug's two data contacts to ground: each should read about 15 kΩ (see [The dongle](#the-dongle)). A much higher reading on either means that contact is not reaching the console.
+5. If the port works with a wired controller and the dongle still shows the code, open an issue.
+
+### Dongle LED is dark
+
+The dongle has no power. Check that the console is on, reseat the dongle and try another port. The ports are powered whenever the console is on.
+
+### Pack LED is dark
+
+1. Press PAIR. The pack sleeps after 5 minutes without a link or 15 minutes without input.
+2. No light: plug in a charger. The LED should come on amber within a second or two.
+3. Amber on the charger but dark again as soon as it is unplugged: the cell was empty. Leave it charging for at least 30 minutes.
+4. No light even on the charger, but the controller works in a game: the LED itself has failed. See [Checking the pack's LED](#checking-the-packs-led).
+5. No light and no function on a known-good charger and cable: open an issue.
+
+### Low battery
+
+Red double blink on the pack, double blink on the dongle. Charge the pack; you can keep playing on the charger. If it shows soon after a full charge, download the battery log from the config page and open an issue.
+
+### Both LEDs solid but nothing responds
+
+1. Check that the dongle is in the port the game expects (port 1 for most menus).
+2. Open the pack's config page and watch the **Controller** visualizer. If it follows your inputs, the pack and controller are fine and the problem is at the console end: reseat the dongle.
+3. If the visualizer does not move, put the pack to sleep (Back + Start, 3 seconds), wake it with PAIR and try again.
+4. A freeze mid-game should clear on its own: the pack recovers from a USB hiccup by itself, power-cycling the controller if it has to. If one persists, note the time, download the battery log (a `usb_fault` column marks the minute) and open an issue.
+
+### A button, trigger or stick misbehaves
+
+1. Open the config page's **Controller health** card. It shows the raw values from the controller before any tuning. Press everything and circle both sticks.
+2. A control that is wrong on the health card is worn controller hardware. A drifting or short stick can be corrected with **Capture center** and **Use as range**.
+3. A control that is right on the health card but wrong in the game is a setting: use **Restore defaults** on the Sticks & triggers and Button mapping cards.
+4. For a full pass/fail check, run the **Self-test** from the config page or hold **LT + RT + White + D-pad Left** for 3 seconds. The LED blinks magenta: let go of everything, then press every button, pull both triggers and circle both sticks, and answer the rumble question with A (felt both motors) or B (did not). Solid green and two buzzes = pass; solid red and one long buzz = fail, and the card lists what was missing.
+
+<!-- CONFIRM: self-test (2026-12-07) had not run on hardware when this was
+     written. Remove step 4 and the magenta row above if it does not ship. -->
+
+### Checking the pack's LED
+
+The LED has three colors inside it, and each can be checked in a minute:
+
+1. **Plug in a charger.** Amber = the red and green parts both work.
+2. **Unplug it and short-press PAIR.** Solid for 2 seconds in the battery's color (green on a charged pack).
+3. **Leave it alone off the charger.** Blue, in whatever pattern the link is in.
+
+If one color never appears while the others do, or the LED never lights at all but the controller plays normally, the LED has a fault. The pack is otherwise safe to use; open an issue for a replacement.
+
+### Everything else
 
 **The config page does not open on its own.** Open http://192.168.4.1 in a browser while joined to the Breakaway network. On some phones, mobile data must be off before the phone will use a network without internet.
 
