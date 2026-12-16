@@ -278,10 +278,10 @@ Firmware lives in this repository's [`firmware/`](firmware/) folder. Every relea
 
 | File | Board |
 |---|---|
-| `xbc-tx_s3-<version>-app.bin` | Pack (controller) |
-| `xbc-rx_s3-<version>-app.bin` | Dongle |
+| `breakaway-controller-<version>.bin` | Pack (controller) |
+| `breakaway-dongle-<version>.bin` | Dongle |
 
-To download one, open the file on GitHub and use **Download raw file**. Keep the original file name: each board checks the name and the image before it installs.
+To download one, open the file on GitHub and use **Download raw file**. Each board checks the image itself before it installs, so a renamed file still works.
 
 The version is `major.minor.build`, for example `0.2.106`. The running version is on the Status card of the config page.
 
@@ -420,7 +420,7 @@ If one color never appears while the others do, or the LED never lights at all b
 
 **The console does not see the dongle at all.** Reseat it. If that does not help, see the resistance check in [The dongle](#the-dongle).
 
-**Firmware upload refused.** The file is for the other board, or the file name was changed. Download it again and keep the original name.
+**Firmware upload refused.** The file is for the other board (controller file on a dongle, or the reverse), or the download is incomplete. Download it again.
 
 ## Reversing the mod
 
