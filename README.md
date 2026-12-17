@@ -115,7 +115,7 @@ The procedure is the same as the Duke's with these differences:
 - The S pack body fits the S's memory unit opening, which is a bowed rectangle rather than the Duke's oval. It installs the same way, from inside the top shell with the flange under the shell. <!-- CONFIRM on the first rev-2 S print -->
 - The S shell's cable notch is covered by the bent cable cover at the rear of the pack instead of a hood.
 - The S pack uses a smaller 1,500 mAh cell, the largest that fits, so expect about 4 hours of runtime.
-- The S's PAIR button sits a little below the dome surface and is pressed with a pen tip through the hole in the top of the dome, not a fingertip. <!-- CONFIRM: 1.5 mm recess per the 2026-10-07 S sync -->
+- The S's PAIR button pokes through the hole in the top of the dome and is pressed with a fingertip.
 - One of the S's shell screws is under the label on the underside. <!-- CONFIRM -->
 
 ## The dongle
@@ -410,7 +410,8 @@ The dongle has no power. Check that the console is on, reseat the dongle and try
 2. No light: plug in a charger. The LED should come on amber within a second or two.
 3. Amber on the charger but off again as soon as it is unplugged: the cell was empty. Leave it charging for at least 30 minutes.
 4. No light even on the charger, but the controller works in a game: the LED itself has failed. See [Checking the pack's LED](#checking-the-packs-led).
-5. No light and no function on a known-good charger and cable: open an issue.
+5. No light and no function on a known-good charger and cable, on a kit: unplug the charger, open the controller and take all four wires out of the screw terminal, keeping the bare ends apart. Press PAIR again. The LED works with no controller attached (three blinks is normal then), so if it lights now, the wiring is shorted: look for stray strands and redo the terminal in the order **B G W R**.
+6. Still no light, or a pre-modded controller: open an issue.
 
 ### Low battery
 
