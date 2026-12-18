@@ -314,7 +314,7 @@ Firmware lives in this repository's [`firmware/`](firmware/) folder. Every relea
 
 To download one, open the file on GitHub and use **Download raw file**. Each board checks the image itself before it installs, so a renamed file still works.
 
-The version is `major.minor.build`, for example `0.2.109`. The running version is on the Status card of the config page.
+The version is `major.minor.build`, for example `0.2.110`. The running version is on the Status card of the config page.
 
 **Updating the pack**
 
