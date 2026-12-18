@@ -219,7 +219,7 @@ Hold each combination for **3 seconds**. The controller confirms with rumble pul
 |---|---|---|
 | Rumble on | LT + RT + Black + D-pad Up | 2 short |
 | Rumble off | LT + RT + Black + D-pad Down | 1 short |
-| Open the pack's config page | LT + RT + Black + D-pad Left | 3 short |
+| Open the pack's config page (again to close it, firmware 0.2.109+) | LT + RT + Black + D-pad Left | 3 short = on, 1 short = off |
 | Open the dongle's config page | LT + RT + Black + D-pad Right | 4 short (1 long = dongle not reachable) |
 | Switch to Bluetooth mode | LT + RT + White + D-pad Up | 2 long, then the pack restarts |
 | Switch back to the Xbox dongle | LT + RT + White + D-pad Down | 3 long, then the pack restarts |
@@ -236,7 +236,7 @@ Every setting lives on a web page served by the pack itself. No app, no internet
 2. On your phone or laptop, join the open Wi-Fi network **Breakaway-Controller-XXXX** (the last four characters are unique to your pack).
 3. The page opens on its own, like a hotel sign-in screen. If it does not, open **http://192.168.4.1** in your browser.
 
-The hotspot turns itself off after 5 minutes without activity, or from the **Turn hotspot off** button. You can keep playing while the page is open; the link keeps streaming.
+The hotspot turns itself off after 5 minutes without activity, from the **Turn hotspot off** button, or (firmware 0.2.109 and later) when you hold the same combo again: one buzz means it is off. On older firmware, holding the combo again keeps the hotspot on. You can keep playing while the page is open; the link keeps streaming.
 
 **What is on the page**
 
@@ -314,7 +314,7 @@ Firmware lives in this repository's [`firmware/`](firmware/) folder. Every relea
 
 To download one, open the file on GitHub and use **Download raw file**. Each board checks the image itself before it installs, so a renamed file still works.
 
-The version is `major.minor.build`, for example `0.2.108`. The running version is on the Status card of the config page.
+The version is `major.minor.build`, for example `0.2.109`. The running version is on the Status card of the config page.
 
 **Updating the pack**
 
