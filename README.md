@@ -205,9 +205,7 @@ The pack's LED is an RGB light in the top of the dome. The dongle's is a single 
 
 The pattern keeps running while the pack charges, in the charge color. A linked pack on the charger is solid amber; one with no dongle in reach blinks amber. The pack stays awake for as long as the charger is attached, so the charge color is always visible.
 
-<!-- CONFIRM: green on the charger. The TP4056 only reports "complete" below
-     ~100 mA; an awake pack may draw more than that and stay amber on a full
-     cell. Check on a good pack before promising green. -->
+**Still amber after several hours?** The controller stays powered while it charges, which can stop the charger from ever reporting "complete". From firmware 0.2.108 the pack also turns green once the cell has sat near full voltage for an hour. On older firmware the light can stay amber on a full cell: after about 4 hours on a 1 A charger, treat it as charged, and [update the firmware](#firmware-updates). To check the level at any time, unplug the pack and short-press PAIR.
 
 **Battery check:** short-press PAIR on the pack at any time. The LED goes solid for 2 seconds in the battery's color, then returns to what it was doing: **green** above 50 %, **amber** 20 to 50 %, **red** below 20 %. On the charger it shows the charge color instead. The press changes nothing else.
 
@@ -297,11 +295,11 @@ The pack can present the controller to a PC, Mac, Android or Linux device as a B
 
 ## Battery, charging and sleep
 
-- **Charging:** plug any USB-C phone charger into the pack. It charges at 1 A, so a flat Duke cell takes about 2.5 hours. The USB-C port is charge-only; firmware updates are wireless.
+- **Charging:** plug any USB-C phone charger into the pack. It charges at up to 1 A, but the controller stays powered and uses part of that, so allow 3 to 4 hours for a flat Duke cell. Putting the pack to sleep (**Back + Start**, 3 seconds) while it is plugged in charges it faster. The USB-C port is charge-only; firmware updates are wireless.
 - **Runtime (Duke, 2,000 mAh cell):** about 5.5 hours with rumble off and 4.8 hours with rumble on, measured with the controller connected and streaming the whole time. The rumble-on figure is the cost of listening for rumble commands; games that rumble constantly will drain it faster, roughly 3.5 hours.
 - **Runtime (Controller S, 1,500 mAh cell):** about 4 hours.
 - **Low battery** shows as a double blink on both boards (red on the pack). Below the cutoff the pack shuts the controller down, blinks five times and sleeps to protect the cell. Charge it.
-- **Sleep:** there is no power switch. The pack sleeps on its own after 5 minutes without a link or 15 minutes without controller input (both adjustable on the Power card), or immediately on **Back + Start** held 3 seconds. Asleep, it draws microamps.
+- **Sleep:** there is no power switch. The pack sleeps on its own after 5 minutes without a link or 15 minutes without controller input (both adjustable on the Power card), or immediately on **Back + Start** held 3 seconds. Before firmware 0.2.108, Back + Start did nothing while the config hotspot was on. Asleep, it draws microamps.
 - **Wake:** press PAIR. It also wakes briefly once a day on its own to log the cell voltage, then goes straight back to sleep.
 - **Battery log:** the pack records a sample every minute (voltage, temperature, link state) to its own flash. Download it as a CSV from the config page. It is the first thing to attach to a battery-related issue report.
 
@@ -316,7 +314,7 @@ Firmware lives in this repository's [`firmware/`](firmware/) folder. Every relea
 
 To download one, open the file on GitHub and use **Download raw file**. Each board checks the image itself before it installs, so a renamed file still works.
 
-The version is `major.minor.build`, for example `0.2.106`. The running version is on the Status card of the config page.
+The version is `major.minor.build`, for example `0.2.108`. The running version is on the Status card of the config page.
 
 **Updating the pack**
 
